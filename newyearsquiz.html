@@ -1,0 +1,276 @@
+<!doctype html><html lang=sv><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Vad är jag? • Nyårsquizet</title>
+<style>
+*{box-sizing:border-box}body{margin:0;text-align:center;background:radial-gradient(ellipse at top,#2b2319,transparent 70%),#090a0d;color:#fff4de;font:17px Arial;min-height:100vh}header,footer{display:flex;align-items:center;justify-content:space-between;padding:15px 4%;color:#dfbe83;font:12px Arial;letter-spacing:2px}main{max-width:970px;margin:auto;padding:2vw;min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:center}h1,h2,h3{font:normal clamp(30px,5vw,58px) Georgia;margin:12px}h1{font-size:clamp(60px,10vw,120px);color:#f6d69d}h3{font-size:38px;color:#edca8d}small{color:#e6c58e;letter-spacing:2px;text-transform:uppercase}button,input,textarea,select{background:#19191b;color:#ffe9bf;border:1px solid #ad8c565e;border-radius:9px;padding:12px;margin:4px;font:inherit;max-width:96%}button{cursor:pointer}button:hover{border-color:gold;filter:brightness(1.3)}button:disabled{opacity:.4}button.gold,.active{background:linear-gradient(115deg,#c59a52,#ffe6b4,#d1aa65);color:#211a10;font-weight:bold}.gold{padding:16px 25px}article,.card,dialog{background:linear-gradient(140deg,#25221b,#101115);border:1px solid #bd975951;border-radius:16px;padding:18px;color:inherit}article{width:100%;font:clamp(23px,3vw,36px)/1.35 Georgia;margin:12px auto}[lang=ar]{font:normal 1em/1.6 Tahoma,Arial;color:#e8c588}hr{width:110px;border:0;border-top:1px solid #bf985c77;margin:15px auto}.teams{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:12px;margin:16px auto}.card{min-width:0;overflow-wrap:anywhere}.bad{background:#45191d;color:#ffbabb}.good{background:#123a28;color:#94efbf}nav{display:flex;width:min(760px,100%);margin:15px auto}nav button{flex:1;padding:13px 0;margin:2px;min-width:0}.seen{background:#44351e}input{text-align:center;width:220px}textarea{width:95%;height:220px}dialog{max-width:min(620px,95vw);line-height:1.55}dialog::backdrop{background:#000b}i{position:fixed;pointer-events:none;color:#edc783;z-index:-1;animation:pulse 3s infinite alternate}@keyframes pulse{from{opacity:.08}to{opacity:.65}}@media(max-width:600px){button,.card{padding:8px;font-size:14px}header,footer{letter-spacing:0}.teams{gap:5px}}
+.setup{max-width:760px;margin:26px auto}.setup label{padding:clamp(12px,3vw,26px)}.setup input{display:block;width:100%;max-width:100%;margin:16px 0 0;font-size:clamp(16px,2.4vw,22px);padding:16px 6px}#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:9px;width:100%;margin:16px 0;text-align:left}#choices label{display:flex;align-items:center;gap:10px;padding:14px;border:1px solid #ffffff25;border-radius:10px;cursor:pointer;background:#151515;color:#beb9b2}#choices label:has(:checked){background:#292217;color:#fff4de;border-color:#bc9659}#choices input{width:21px;height:21px;margin:0;accent-color:#e4bd7b;flex-shrink:0}#choices small{letter-spacing:0}.pickbar{position:sticky;bottom:0;background:#100f0ffc;padding:10px;width:100%;border-top:1px solid #ae9055;z-index:3}.pickbar b{display:inline-block;margin:8px;color:#edca8d}</style>
+<header><div style="display:grid;justify-items:start;gap:8px;text-align:left">✦ NYÅRSQUIZET<button style="margin:0;letter-spacing:normal;font-size:14px;padding:8px 12px" onclick="if(!live||confirm('Avsluta spelet?'))home()">⌂ Startmeny</button></div><div><button onclick="rules.showModal();stopTime()">Regler</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶ Helskärm</button></div></header>
+<main id="box"></main><footer><span>31 DECEMBER</span><span>✦ NYÅRSAFTON</span></footer>
+<dialog id="rules"><h2>Så spelar ni</h2>Två lag tävlar. Varje omgång börjar på 10 poäng. Klicka på en siffra eller använd piltangenterna för att byta ledtråd. Det lag som först ropar sitt svar får gissa. Spelledaren skriver svaret med latinska bokstäver och trycker på Enter. Rätt svar ger den valda poängen och avslutar omgången. Vid fel svar får bara motståndarna fortsätta. Om båda svarar fel får ingen poäng. Timern är frivillig.<p><button onclick="rules.close()">Jag förstår</button></dialog>
+<script>
+const data=`stad|Rom,Roma,Rome
+Enligt legenden grundades jag år 753 före Kristus.|وفقًا للأسطورة، تأسستُ عام 753 قبل الميلاد.
+När jag blev huvudstad 1871 hade två andra städer redan haft den rollen sedan mitt land enades.|عندما أصبحتُ عاصمة عام 1871، كانت مدينتان أخريان قد سبقتاني إلى هذا الدور منذ توحيد بلادي.
+Jag sägs vara byggd på sju kullar.|يُقال إنني بُنيت على سبعة تلال.
+Floden Tibern rinner genom mig.|يمرّ بي نهر التيبر.
+Jag omger ett helt självständigt land.|أحيط بدولة مستقلة بالكامل.
+Många besökare kastar ett mynt i min berömda fontän.|يرمي كثير من الزوار قطعة نقدية في نافورتي الشهيرة.
+Läser du mitt italienska namn baklänges får du det latinska ordet för kärlek.|إذا قرأت اسمي الإيطالي من آخر حرف إلى أول حرف، حصلت على كلمة تعني الحب باللغة اللاتينية.
+Gladiatorer har kämpat inför tusentals åskådare här.|كان المصارعون يتقاتلون هنا أمام آلاف المتفرجين.
+Det sägs att alla vägar leder till mig.|يُقال إن جميع الطرق تؤدي إليّ.
+Jag är Italiens huvudstad.|أنا عاصمة إيطاليا.
+
+maträtt|Hummus,Hommos,Houmous,Homos,Hummous,Hummus bil tahini
+Mitt namn är också det arabiska ordet för min huvudingrediens.|اسمي هو أيضًا اسم المكوّن الرئيسي الذي أُحضَّر منه باللغة العربية.
+Min historia är tätt sammanflätad med östra Medelhavets matkultur.|يرتبط تاريخي ارتباطًا وثيقًا بمطبخ شرق البحر الأبيض المتوسط.
+Flera länder har gjort anspråk på mitt ursprung.|تتنافس عدة دول على نسب أصلي إليها.
+Jag är en vanlig del av en mezebuffé.|أنا من الأطباق الشائعة على موائد المازة.
+Jag är ofta helt vegansk.|غالبًا ما أُحضَّر من مكوّنات نباتية بالكامل.
+Mitt recept innehåller vanligtvis citron och vitlök.|تحتوي وصفتي عادةً على الليمون والثوم.
+Jag serveras ofta med olivolja i en liten fördjupning.|غالبًا ما أُقدَّم مع زيت الزيتون في تجويف صغير في وسطي.
+Sesampastan tahini är en viktig ingrediens.|الطحينة المصنوعة من السمسم من مكوّناتي الأساسية.
+Jag är en krämig röra gjord på kikärtor.|أنا طبق كريمي يُحضَّر من حبوب الحمص المهروسة.
+Mitt namn börjar på H och jag serveras ofta med pitabröd.|يبدأ اسمي بحرف الحاء بالعربية، وغالبًا ما أُقدَّم مع الخبز العربي.
+
+dryck|Arak,Araq,Arrak,Arak libanesiskt,Libanesisk arak,Libanesiskt arak,Irakisk arak
+Jag kan ändra utseende utan att något färgämne tillsätts.|يمكن أن يتغيّر مظهري من دون إضافة أيّ صبغة.
+En olja som gömmer sig i mig blir synlig som små droppar när förhållandena ändras.|يظهر زيت كامن في داخلي على شكل قطرات صغيرة عندما تتغيّر الظروف.
+Ibland får jag vila i stora kärl av lera innan jag tappas på flaska.|أُترك أحيانًا لأستريح في جرار فخّارية كبيرة قبل تعبئتي في زجاجات.
+Min resa börjar ofta på samma plats som vinets, men jag går ett steg längre.|غالبًا ما تبدأ رحلتي من حيث تبدأ رحلة النبيذ، لكنني أذهب خطوة أبعد.
+I Libanon är det vanligt att jag destilleras tre gånger.|من الشائع في لبنان أن أُقطّر ثلاث مرّات.
+På en lång söndagslunch får jag ofta sällskap av många små fat med meze.|في غداء الأحد الطويل تحيط بي غالبًا أطباق المازة الصغيرة.
+Jag har en grekisk släkting som heter ouzo.|لي قريب يوناني يُدعى أوزو.
+Jag doftar av anis trots att min bas ofta är druvor.|تفوح منّي رائحة اليانسون رغم أنّ العنب غالبًا ما يكون أساس صنعتي.
+I flaskan är jag klar, men med vatten blir jag mjölkvit.|أكون شفّافًا في الزجاجة وأصبح أبيض كالحليب عند إضافة الماء.
+Jag är den aniskryddade spritdryck som i Levanten kallas lejonens mjölk.|أنا المشروب الكحولي المنكّه باليانسون الذي يُلقّب في بلاد الشام بحليب السباع.
+
+land|Libanon,Lebanon,Lebnan,Liban,Lubnan
+En stad vid min kust delar namn med huvudstaden i ett nordafrikanskt land.|تحمل إحدى مدني الساحلية اسم عاصمة دولة في شمال أفريقيا.
+I min grundlag från 1926 beskrivs en flagga med tre lodräta fält. I dag är fälten vågräta.|يصف دستوري الصادر عام 1926 علمًا بثلاثة أشرطة عمودية، أما اليوم فأشرطة علمي أفقية.
+Mer än hälften av min yta ligger över tusen meter över havet.|يقع أكثر من نصف مساحتي على ارتفاع يزيد على ألف متر فوق سطح البحر.
+Två av mina stora floder börjar i samma dal. Den ena rinner norrut och den andra söderut.|ينبع نهران من أنهاري الرئيسية في الوادي نفسه، ويتجه أحدهما شمالًا والآخر جنوبًا.
+I dalen mellan mina två bergskedjor odlas druvor som blir till vin.|في الوادي بين سلسلتيّ الجبليتين يُزرع العنب المستخدم في صناعة النبيذ.
+En flod som börjar hos mig passerar två andra länder innan den når Medelhavet. Själv har jag också kust vid det havet.|ينبع في أراضيّ نهر يمرّ بدولتين أخريين قبل أن يصبّ في البحر المتوسط، ولي أنا أيضًا ساحل على هذا البحر.
+Min grundlag anger arabiska som officiellt språk och säger att en lag ska bestämma när franska får användas.|ينصّ دستوري على أن العربية هي اللغة الرسمية، وأن القانون يحدّد الحالات التي تُستعمل فيها اللغة الفرنسية.
+Sångerskan Fairuz kommer från mig.|أنا موطن المطربة فيروز.
+En grön ceder pryder min flagga.|تتوسّط علمي شجرة أرز خضراء.
+Min huvudstad heter Beirut.|عاصمتي بيروت.
+
+film|Titanic
+En av mina mest betydelsefulla ägodelar är en blå diamant.|إحدى أهم القطع الثمينة في قصتي هي ماسة زرقاء.
+Min berättelse börjar med en expedition under havsytan.|تبدأ قصتي برحلة استكشافية في أعماق البحر.
+En äldre kvinna berättar om sin ungdom.|تروي امرأة مسنّة ذكريات شبابها.
+Jag hade premiär 1997.|عُرضت لأول مرة عام 1997.
+Jag vann elva Oscars.|فزت بإحدى عشرة جائزة أوسكار.
+James Cameron regisserade mig.|أخرجني جيمس كاميرون.
+Min kärlekshistoria utspelar sig år 1912.|تدور أحداث قصة الحب في عام 1912.
+Mina huvudpersoner heter Jack och Rose.|اسما بطليَّ هما جاك وروز.
+Leonardo DiCaprio och Kate Winslet spelar huvudrollerna.|يقوم ليوناردو دي كابريو وكيت وينسلت بدوري البطولة.
+Jag handlar om ett fartyg som kolliderar med ett isberg och sjunker.|تدور قصتي حول سفينة تصطدم بجبل جليدي وتغرق.
+
+redskap|Mortel,Morteln,Kryddmortel,Stenmortel,Mortel och stöt,Hawn,Hawen,Hawwan,Jorn,Jurn
+Jag har gjort nytta både på apotek och i kök.|استُخدمتُ في الصيدليات والمطابخ على حدّ سواء.
+Min tyngd är en fördel när jag arbetar.|وزني الثقيل ميزة تساعدني على أداء عملي.
+Jag arbetar oftast i par, men bara en av oss brukar röra sig.|نعمل عادةً كثنائي، لكن أحدنا فقط يتحرّك في معظم الأحيان.
+Är jag för slät på insidan kan det jag arbetar med halka undan.|إذا كان سطحي الداخلي أملس أكثر من اللازم، فقد ينزلق ما بداخلي.
+Jag kan få ett helt rum att dofta av några få frön.|يمكنني أن أنشر رائحة بضع بذور في غرفة كاملة.
+Hos mig kan grova korn bli till fint pulver utan hjälp av knivar.|في داخلي تتحوّل الحبوب الخشنة إلى مسحوق ناعم من دون شفرات.
+En nypa grovt salt hjälper mig att göra vitlök till en slät massa.|تساعدني رشة ملح خشن على تحويل الثوم إلى معجون ناعم.
+I många hem har jag fått kardemummakapslar att spricka innan kaffet kokas.|في بيوت كثيرة أُستخدم لشقّ حبّات الهال قبل تحضير القهوة.
+Jag är en tung skål som ofta är gjord av sten eller mässing.|أنا وعاء ثقيل غالبًا ما أُصنع من الحجر أو النحاس الأصفر.
+I mig krossar du kryddor för hand med en stöt.|تسحق التوابل في داخلي يدويًا باستخدام مدقّة.
+
+stad|Alexandria,Alexandria i Egypten,Alexandrie,Alexandriya,Al Iskandariya,Al Iskandariyya,Iskandaria,Iskandariya,Eskendria,Eskenderia,El Eskandaria,Eskandaria,Eskandariya,Iskenderiye
+När en ö utanför min kust bands ihop med fastlandet fick jag två hamnar.|عندما رُبطت جزيرة قبالة ساحلي بالبرّ، أصبح لي ميناءان.
+Dykare har hittat både sfinxer och delar av obelisker i vattnet utanför mig.|عثر الغوّاصون في المياه قبالتي على تماثيل لأبي الهول وأجزاء من مسلّات.
+En av mina mest kända moderna byggnader ser ut som en stor lutande solskiva.|يشبه أحد أشهر مبانيّ الحديثة قرص شمس كبيرًا مائلًا.
+I flera århundraden var jag huvudstad i ett rike som styrdes av ptoleméerna.|كنتُ لقرون عاصمة مملكة حكمها البطالمة.
+Jag ligger vid Medelhavet strax väster om Nildeltat.|أقع على البحر المتوسط إلى الغرب مباشرةً من دلتا النيل.
+Kleopatra styrde Egypten härifrån.|منّي حكمت كليوباترا مصر.
+En fästning står nu där ett av antikens sju underverk en gång stod.|تقوم اليوم قلعة في المكان الذي كانت فيه إحدى عجائب الدنيا السبع القديمة.
+Mitt berömda bibliotek från antiken fick en modern efterföljare år 2002.|افتُتحت عام 2002 مكتبة حديثة تُحيي ذكرى مكتبتي الشهيرة في العصور القديمة.
+Min fyr på ön Faros ledde sjöfarare rätt.|كانت منارتي على جزيرة فاروس تهدي البحّارة.
+Jag är den egyptiska kuststad som Alexander den store gav sitt namn åt.|أنا المدينة الساحلية المصرية التي حملت اسم الإسكندر الأكبر.
+
+kändis|Umm Kulthum,Um Kulthum,Umm Kalthoum,Om Kalthoum,Oum Kalthoum,Umm Kalthum,Oum Kalthum,Um Kalthum,Om Kalthum,Om Kolthoum,Om Kolsoum,Om Kolthom,Um Kulsum,Umm Kulsum,Umm Kulthoum,Oum Koultoum,Om Kalsoum,Um Kalsum,Om Kalthom,Om Keltoum,Om Kalthoum,Om Kulthum,Um Kalthoum,Om Kalthom,Om Kolthum,Oum Kalsoum,Um Kalthom
+Jag växte upp i en liten by där min pappa var imam.|نشأتُ في قرية صغيرة كان أبي إمامها.
+Som barn följde jag med min pappa och sjöng vid bröllop och högtider.|في طفولتي كنت أرافق أبي وأغنّي في الأعراس والمناسبات.
+År 1967 stod jag på scen på Olympia i Paris.|وقفتُ على مسرح الأولمبيا في باريس عام 1967.
+Min publik kunde få mig att sjunga samma rad flera gånger, med en ny tolkning varje gång.|كان جمهوري يدفعني إلى تكرار الشطر نفسه عدّة مرات، وفي كل مرة أؤدّيه بطريقة مختلفة.
+En enda låt kunde ta mer än en timme när jag sjöng inför publik.|كانت الأغنية الواحدة تستغرق أحيانًا أكثر من ساعة عندما أغنّي أمام الجمهور.
+Den första torsdagen i månaden samlades familjer runt radion för att höra mig.|في أول خميس من الشهر كانت العائلات تجتمع حول المذياع لتسمعني.
+På scen hade jag ofta en näsduk i handen och mörka glasögon på mig.|على المسرح كنتُ غالبًا أمسك بمنديل وأرتدي نظّارة داكنة.
+Jag är den egyptiska sångerskan bakom »Al Atlal«.|أنا المطربة المصرية التي غنّت «الأطلال».
+Mohammed Abdel Wahab komponerade »Enta Omri« åt mig.|لحّن لي محمد عبد الوهاب أغنية «أنت عمري».
+Jag kallas Österns stjärna och mitt artistnamn börjar med Umm.|لُقّبتُ بكوكب الشرق، ويبدأ اسمي الفنّي بكلمة أمّ.
+
+sällskapsspel|Backgammon,Tavla,Tawla,Tawle,Tawleh,Tawli,Taoule,Taouleh,Tawlet zahr,Tawlet el zahr,Tawlet al zahr,Shesh besh,Shish bish
+Ibland är det klokt att lämna en bit av sig själv långt efter de andra.|أحيانًا يكون من الحكمة أن تترك إحدى قطعك بعيدة خلف البقية.
+Här kan du förlora trots att du har kortast väg kvar.|قد تخسر حتى لو كانت المسافة المتبقية لك هي الأقصر.
+Två som står tillsammans är säkra. Den som står ensam kan råka illa ut.|قطعتان معًا في أمان، أما القطعة المنفردة فقد تتعرّض للخطر.
+Om du hamnar i mitten måste du ta dig tillbaka in innan du får göra något annat.|إذا وصلتَ إلى الحاجز الأوسط فعليك العودة إلى اللعب قبل أن تحرّك أي قطعة أخرى.
+Mina två motståndare rör sig åt motsatta håll längs samma bana.|يتحرّك الخصمان على المسار نفسه في اتجاهين متعاكسين.
+Får du två fyror kan du flytta fyra steg hela fyra gånger.|إذا ظهر لك رقما أربعة، يمكنك التحرّك أربع خطوات أربع مرات.
+Varje spelare börjar med femton runda brickor.|يبدأ كل لاعب بخمسة عشر حجرًا دائريًا.
+Min spelplan har 24 långa, smala trianglar.|على لوحي أربعة وعشرون مثلثًا طويلًا ورفيعًا.
+På många kaféer i Mellanöstern hörs mina två tärningar slå mot träet.|في مقاهٍ كثيرة في الشرق الأوسط تسمع صوت نردَيَّ وهما يرتطمان بالخشب.
+Samla alla dina brickor i ditt hemfält och bli först med att ta ut dem ur brädet.|اجمع أحجارك في ربعك الأخير وكن أول من يُخرجها جميعًا من اللوح.
+
+ört|Mynta,Myntan,Mint,Pepparmynta,Grönmynta,Spearmint,Peppermint,Nana,Nanaa,Naanaa,Naana,Nanah,Naane,Nane,Naanaah
+Om du rullar min stjälk mellan fingrarna kan du känna fyra kanter.|إذا أدرت ساقي بين أصابعك، يمكنك أن تتحسّس أربع حواف.
+Mina blad sitter parvis mitt emot varandra. Nästa par sitter ett kvarts varv åt sidan.|تنمو أوراقي في أزواج متقابلة، ويدور كل زوج عن السابق بمقدار ربع دورة.
+Basilika, salvia och rosmarin är alla släkt med mig.|الريحان والميرمية وإكليل الجبل كلّها من أقاربي.
+Jag kan dyka upp en bra bit från där du planterade mig utan att ett enda frö har grott.|قد أظهر على مسافة من المكان الذي زرعتني فيه من دون أن تنبت بذرة واحدة.
+En del odlare gräver ner hela min kruka i rabatten för att hindra mig från att ta över.|يدفن بعض البستانيين أصيصي كاملًا في التربة حتى لا أستولي على الحوض كلّه.
+I England blir jag till en sås med vinäger och socker som ofta serveras till lamm.|في إنجلترا يُحضّرون من أوراقي صلصة بالخلّ والسكر تُقدَّم غالبًا مع لحم الضأن.
+I många syriska och libanesiska kök smulas mina torkade blad över yoghurt med gurka och vitlök.|في مطابخ سورية ولبنانية كثيرة تُفرك أوراقي المجفّفة فوق اللبن بالخيار والثوم.
+I Marocko får hela kvistar av mig dra i hett grönt te med mycket socker.|في المغرب تُنقع أغصاني في الشاي الأخضر الساخن مع الكثير من السكر.
+Jag ger både tuggummi och tandkräm en frisk smak som känns sval i munnen.|أمنح العلكة ومعجون الأسنان نكهة منعشة تترك إحساسًا بالبرودة في الفم.
+Jag är den gröna örten i en mojito. Mitt svenska namn börjar på M och på arabiska börjar det på ن.|أنا العشبة الخضراء في الموهيتو. يبدأ اسمي بالسويدية بحرف M وبالعربية بحرف النون.
+
+föremål|Vattenpipa,Vattenpipan,Shisha,Chicha,Hookah,Nargile,Nargileh,Narghile,Argile,Argileh,Arghile,Arghileh,Argila,Arguile,Arguileh,Ergile,Shishe
+Min nedersta del kan se ut som något man skulle sätta blommor i.|قد يبدو جزئي السفلي كأنّه وعاء توضع فيه الأزهار.
+Jag har ofta ett fat högt upp, men ingen äter från det.|غالبًا ما أحمل صحنًا في أعلاي، لكن لا أحد يأكل منه.
+På ett kafé kan jag stå på golvet trots att jag beställts till bordet.|في المقهى قد أقف على الأرض رغم أنّني طُلبت للطاولة.
+Jag kan låta som en kastrull som kokar fast vätskan i mig är kall.|قد يصدر عنّي صوت قدر تغلي مع أنّ السائل في داخلي بارد.
+Någon kommer ibland förbi med en liten tång för att hålla mig igång.|يمرّ أحدهم أحيانًا ومعه ملقط صغير كي أواصل عملي.
+När någon beställer dubbelt äpple är det ibland mig de väntar på.|حين يطلب أحدهم تفّاحتين قد أكون أنا ما ينتظره.
+Jag har ofta ett huvud av lera och en kropp av glas.|غالبًا ما يكون رأسي من الفخّار وجسمي من الزجاج.
+Överst glöder kol och längst ner bubblar vatten.|يتوهّج الفحم في أعلاي وتتصاعد فقاعات الماء في أسفلي.
+Min långa slang slutar i ett munstycke.|ينتهي خرطومي الطويل بمبسم.
+Jag är pipan som låter rök passera genom vatten innan den når munnen.|أنا أداة تدخين يمرّ فيها الدخان عبر الماء قبل أن يصل إلى الفم.
+
+krydda|Sumak,Sumac,Summaq,Summak,Sumaq,Sumack,Somak,Summac,Summack
+Jag tillhör samma växtfamilj som mango och cashewnötter.|أنتمي إلى الفصيلة النباتية نفسها التي تنتمي إليها المانجو والكاجو.
+Råvaran till mig växer i täta klasar på en buske.|تنمو الثمار التي أُصنع منها في عناقيد كثيفة على شجيرة.
+Jag får min färg från små frukter som torkas och mals.|أكتسب لوني من ثمار صغيرة تُجفّف وتُطحن.
+Min färg kan få dig att vänta dig hetta, men det är en annan smak som får munnen att dra ihop sig.|قد يوحي لوني بالحرارة، لكن مذاقًا آخر هو ما يجعل فمك ينقبض.
+Jag kan göra samma jobb som en skvätt citron utan att göra brödet blött.|يمكنني أن أقوم بدور عصرة ليمون من دون أن أبلّل الخبز.
+På ett grillfat syns jag ofta som mörka prickar på tunna lökskivor.|على طبق المشاوي أظهر غالبًا كنقاط داكنة على شرائح البصل الرقيقة.
+I många zaatarblandningar står jag för syrligheten medan sesamfröna står för knapret.|في خلطات زعتر كثيرة أعطي الحموضة بينما يعطي السمسم القرمشة.
+Jag sätter färg på löken i palestinsk musakhan.|أُلوّن البصل في المسخّن الفلسطيني.
+I fattoush strös jag ofta över grönsakerna och det rostade brödet.|غالبًا ما أُرشّ على الخضار والخبز المحمّص في الفتّوش.
+Jag är den syrliga vinröda kryddan vars namn börjar på S.|أنا التابل الحامض ذو اللون الخمري ويبدأ اسمي بحرف السين.
+
+bakverk|Baklava,Baklawa,Baqlawa,Baklave,Baklawe,Baqlava,Baklawah,Baklowa
+Mina kanter kan vara de mest eftertraktade bitarna på hela plåten.|قد تكون أطرافي أكثر القطع طلبًا في الصينية.
+Den som gör mig tar ofta fram kniven redan innan jag går in i ugnen.|غالبًا ما يُخرج من يحضّرني السكّين قبل أن أدخل الفرن.
+Två omgångar sneda snitt kan ge mig min klassiska form.|صفّان من الشقوق المائلة في اتجاهين مختلفين قد يمنحانني شكلي التقليدي.
+En pensel är ofta lika viktig som en kavel när jag blir till.|غالبًا ما تكون الفرشاة بأهمّية الشوبك في تحضيري.
+En del av mig är så tunn att du nästan kan läsa genom den.|جزء منّي رقيق لدرجة أنّك تكاد تقرأ من خلاله.
+Jag ska gärna knastra när du biter i mig fast jag fått ett sött bad.|يُفترض أن أقرمش عند قضمتي رغم أنّني استحممت بشراب حلو.
+Ibland doftar jag av rosenvatten eller apelsinblom.|أحيانًا تفوح منّي رائحة ماء الورد أو ماء الزهر.
+I min fyllning tävlar ofta valnötter och pistagenötter om huvudrollen.|غالبًا ما يتنافس الجوز والفستق الحلبي على دور البطولة في حشوتي.
+Mellan mina många lager av filodeg finns smör och hackade nötter.|بين طبقات عجينة الفيلو الكثيرة تجد الزبدة والمكسّرات المجروشة.
+Jag är den sirapsdränkta sötsaken som ofta skärs i romber och börjar på B.|أنا الحلوى المشرّبة بالقطر التي تُقطّع غالبًا على شكل معيّنات ويبدأ اسمي بالباء.
+
+djur|Kamel,Kamelen,Dromedar,Dromedaren,Camel,Jamal,Gamal
+Mina röda blodkroppar är ovala, vilket är ovanligt bland däggdjur.|كريّات دمي الحمراء بيضاوية، وهي صفة نادرة بين الثدييات.
+Jag har tjocka hudkuddar där kroppen möter marken när jag vilar.|لديّ وسائد جلدية سميكة حيث يلامس جسمي الأرض عند الراحة.
+När jag går för jag ofta fram båda benen på samma sida nästan samtidigt.|عندما أمشي أقدّم غالبًا ساقَي الجانب نفسه في وقت واحد تقريبًا.
+Min delade överläpp hjälper mig att plocka mat bland taggar.|تساعدني شفتي العليا المشقوقة على التقاط الطعام من بين الأشواك.
+Mina närmaste släktingar i Sydamerika är bland annat laman och alpackan.|من أقربائي في أميركا الجنوبية اللاما والألبكة.
+Jag kan stänga näsborrarna när vinden virvlar upp sand.|أستطيع إغلاق فتحتي أنفي عندما تثير الرياح الرمال.
+Mina breda fötter hjälper mig att inte sjunka ner i mjuk sand.|تساعدني قدماي العريضتان على عدم الغوص في الرمال الناعمة.
+Det jag lagrar på ryggen är fett, trots att många tror att det är vatten.|ما أخزّنه على ظهري هو الدهن رغم أنّ كثيرين يظنّون أنّه الماء.
+Vissa av oss har en puckel, andra har två.|لبعضنا سنام واحد ولبعضنا سنامان.
+Jag kallas öknens skepp.|أُلقّب بسفينة الصحراء.
+
+instrument|Oud,Ud,Al oud,Al ud,Arabisk luta,Ouden,Oudluta
+Min rygg är byggd av smala böjda träbitar som möts i båda ändarna.|يتكوّن ظهري من شرائح خشبية منحنية تلتقي عند الطرفين.
+På min framsida finns ofta ett eller flera mönster som ser ut som spets.|على وجهي زخارف تبدو غالبًا كأنها من الدانتيل.
+Min hals är kort och mitt huvud lutar kraftigt bakåt.|رقبتي قصيرة ورأسي يميل بشدّة إلى الخلف.
+Jag vilar mot kroppen på den som spelar, med min rundade sida inåt.|أستند إلى جسم العازف ويكون جانبي المستدير إلى الداخل.
+På min hals finns inga metallband som talar om var fingrarna ska landa.|لا توجد على رقبتي دساتين معدنية تحدّد مواضع الأصابع.
+De flesta av mina strängar sitter i par som slås an tillsammans.|معظم أوتاري مرتّبة في أزواج تُعزف معًا.
+Det som sätter mina strängar i rörelse kallas på arabiska för en fjäder.|تُسمّى الأداة التي تحرّك أوتاري بالريشة.
+Min kropp liknar ett päron som delats på längden.|يشبه جسمي نصف إجّاصة قُسمت بالطول.
+Farid al-Atrash var berömd för att spela på mig när han sjöng.|اشتهر فريد الأطرش بالعزف عليّ وهو يغنّي.
+Jag är den arabiska lutan vars namn också kan betyda en träpinne på arabiska.|أنا آلة وترية عربية، واسمي يعني أيضًا قطعة رفيعة من الخشب.
+
+uppfinning|Spegel,Spegeln,En spegel,Mirror
+Långt innan jag fanns kunde en vindstilla sjö göra mitt jobb.|قبل اختراعي بزمن طويل كانت بحيرة ساكنة تؤدّي عملي.
+Några av mina tidigaste varianter tillverkades av polerad vulkanisk sten.|صُنعت بعض نماذجي الأولى من حجر بركاني مصقول.
+Jag kan få ett litet rum att verka större utan att en enda vägg flyttas.|أجعل الغرفة الصغيرة تبدو أوسع من دون تحريك أيّ جدار.
+Två av mig mitt emot varandra kan ge intryck av en oändlig gång.|إذا وُضع اثنان منّي وجهًا لوجه فقد ترى ممرًّا بلا نهاية.
+Tar du ett steg mot mig kommer du två steg närmare den du ser.|إذا خطوت نحوي خطوة واحدة، اقتربت خطوتين من الشخص الذي تراه.
+Tandläkaren använder en liten rund variant av mig.|يستخدم طبيب الأسنان نسخة صغيرة مستديرة منّي.
+I badrummet försvinner det jag visar ibland bakom imma.|في الحمّام يختفي ما أعرضه أحيانًا خلف البخار.
+Håller du upp en skriven lapp framför mig ser bokstäverna bakvända ut.|إذا رفعت أمامي ورقة مكتوبة بدت الحروف معكوسة.
+I sagan om Snövit frågar drottningen mig vem som är vackrast i landet.|في حكاية بياض الثلج تسألني الملكة من هي الأجمل في البلاد.
+Du tittar i mig för att se ditt eget ansikte.|تنظر إليّ لترى انعكاس وجهك.
+
+frukt|Granatäpple,Granatäpplet,Granatapple,Pomegranate,Rumman,Ruman,Romman,Rouman,Roumman
+I en grekisk myt knyter några av mina kärnor en ung kvinna till underjorden.|في أسطورة يونانية تربط بضع حبّات منّي شابّة بالعالم السفلي.
+Jag bär kvar en del av min blomma långt efter att jag mognat.|أحتفظ بجزء من زهرتي حتى بعد نضجي.
+Jag har gett namn åt en röd sirap som används i drinkar.|اشتُقّ من اسمي اسم شراب أحمر يُستخدم في خلط المشروبات.
+Mitt inre är uppdelat i rum med tunna, ljusa väggar.|ينقسم داخلي إلى حجرات تفصل بينها أغشية فاتحة ورقيقة.
+En del öppnar mig under vatten för att slippa röda stänk.|يفتحني البعض تحت الماء لتجنّب الرذاذ الأحمر.
+Håller du ena halvan över en skål kan du knacka ut innehållet med en träslev.|إذا أمسكت بنصفي فوق وعاء يمكنك إخراج ما بداخلي بالطرق بملعقة خشبية.
+Min saft kokas ner till en syrlig sirap som ofta smaksätter muhammara.|يُغلى عصيري حتى يصبح دبسًا حامضًا يُضاف كثيرًا إلى المحمّرة.
+Mina röda små juveler strös gärna över baba ganoush.|غالبًا ما تُنثر جواهري الحمراء الصغيرة فوق البابا غنّوج.
+Jag bär en liten krona och gömmer hundratals saftiga kärnor bakom ett läderartat skal.|أحمل تاجًا صغيرًا وأخبّئ مئات الحبّات العصيرية تحت قشرة جلدية.
+Mitt svenska namn slutar på äpple och mitt arabiska namn börjar på R.|ينتهي اسمي السويدي بكلمة تعني تفّاحة، ويبدأ اسمي العربي بحرف الراء.
+
+byggnad|Taj Mahal,Tajmahal,Tadj Mahal,Taj Mehal,Taj Mahal i Indien,Taj Mahal Palace
+Jag står vid floden Yamuna.|أقف على ضفّة نهر يامونا.
+Min trädgård är indelad i fyra huvuddelar av gångar och vattenkanaler.|تنقسم حديقتي إلى أربعة أقسام رئيسية تفصل بينها ممرّات وقنوات مياه.
+Det besökarna ser som två gravar i min stora sal är symboler. De riktiga finns längre ner.|ما يراه الزوّار في قاعتي الكبرى قبران رمزيّان، أمّا القبران الحقيقيّان ففي الأسفل.
+På var sin sida om mig står två nästan likadana byggnader av röd sandsten.|على جانبيّ مبنيان متشابهان من الحجر الرملي الأحمر.
+Jag byggdes på 1600-talet på order av en härskare i Mogulriket.|بُنيت في القرن السابع عشر بأمر من أحد حكّام إمبراطورية المغول في الهند.
+Min beställare ville hedra minnet av sin hustru som dog i samband med en förlossning.|أراد من أمر ببنائي تخليد ذكرى زوجته التي توفّيت إثر الولادة.
+Fyra smala minareter ramar in min stora kupol.|تحيط بقبّتي الكبيرة أربع مآذن نحيلة.
+Min vita marmor speglas i en lång bassäng framför mig.|ينعكس رخامي الأبيض في حوض طويل أمامي.
+Jag är det berömda mausoleet i den indiska staden Agra.|أنا الضريح الشهير في مدينة أغرا الهندية.
+Shah Jahan lät bygga mig åt Mumtaz Mahal. Mitt namn börjar på Taj.|أمر ببنائي الإمبراطور شاه جهان لممتاز محل، ويبدأ اسمي بكلمة تاج.
+
+något som alla har|Fingeravtryck,Fingeravtrycket,Fingeravtrycken,Fingertryck,Ett fingeravtryck,Fingerprint,Fingerprints,Basma,Basme,Basmet el esbaa
+Mina vanligaste mönster brukar delas in i bågar, slingor och virvlar.|تُقسّم أنماطي الشائعة إلى أقواس وحلقات ودوّامات.
+Jag börjar ta form redan innan du föds.|أبدأ بالتشكّل قبل ولادتك.
+Jag växer med dig men behåller i regel samma grundmönster.|أكبر معك لكنّ نمطي الأساسي يبقى عادةً كما هو.
+Inte ens enäggstvillingar har exakt likadana exemplar av mig.|حتى التوائم المتطابقة لا تملك نسخًا متطابقة تمامًا منّي.
+Du kan lämna kvar mig i ett rum utan att märka det själv.|قد تتركني في غرفة من دون أن تنتبه.
+Lite fett och fukt räcker för att skapa en kopia av mig på glas.|يكفي قليل من الدهون والرطوبة لترك نسخة منّي على الزجاج.
+Ett fint pulver och en mjuk borste kan få mig att synas.|قد يُظهرني مسحوق ناعم وفرشاة طريّة.
+Jag kan avslöja vem som hållit i ett glas på en brottsplats.|قد أكشف من أمسك بكأس في مسرح جريمة.
+Jag kan låsa upp en mobil när du lägger tummen mot en läsare.|يمكنني فتح هاتف عندما تضع إبهامك على المستشعر.
+Tryck fingertoppen mot en stämpeldyna och sedan mot ett papper. Spåret är jag.|اضغط بطرف إصبعك على وسادة حبر ثم على ورقة، فأنا الأثر الذي تتركه.`;
+const Q=data.split('\n\n').map(s=>{let [h,...c]=s.split('\n'),[n,a]=h.split('|');return {ar:{ört:'أنا عشبة',stad:'أنا مدينة',maträtt:'أنا طبق من الطعام',dryck:'أنا مشروب',föremål:'أنا غرض',krydda:'أنا من التوابل',bakverk:'أنا من الحلويات المخبوزة',djur:'أنا حيوان',instrument:'أنا آلة موسيقية',uppfinning:'أنا اختراع',frukt:'أنا فاكهة',byggnad:'أنا مبنى','något som alla har':'أنا شيء لدى الجميع',land:'أنا دولة',film:'أنا فيلم',redskap:'أنا أداة', 'kändis':'أنا شخصية مشهورة',sällskapsspel:'أنا لعبة جماعية'}[n],n:'Jag är '+(n.startsWith('något ')?'':['land','redskap','sällskapsspel','föremål','bakverk','djur','instrument'].includes(n)?'ett ':'en ')+n,a:a.split(','),c:c.map(x=>x.split('|'))}})
+const valid=s=>!!s.trim()&&[...s.normalize('NFC')].every(x=>x===' '||/\p{Script=Latin}/u.test(x)&&/\p{L}/u.test(x))
+const norm=s=>s.normalize('NFC').toLowerCase().replaceAll(' ','')
+const e=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+let live=false,mode,r,k,q,N=['Lag 1','Lag 2'],S,G,W,V,D,T,t,H
+function stopTime(){clearInterval(t);t=null;if(document.querySelector('#tb'))tb.textContent='▶ Starta tid'}
+function show(s,m){stopTime();mode=m;box.innerHTML=s}
+function home(){live=false;show('<small>Två lag • Tio ledtrådar • En vinnare</small><h1>Vad är jag?</h1><div lang="ar" dir="rtl" style="font-size:clamp(44px,6vw,78px)">ما أنا؟</div><h3>✦</h3><p>Vem hinner först med rätt svar?</p><button class="gold" onclick="pick()">Välj kategorier →</button><button onclick="edit(0)">Redigera frågor</button>')}
+function setup(){show('<h2>Vilka tävlar ikväll?</h2><p>Ge era lag varsitt namn.</p><div class="teams setup">'+N.map((n,i)=>'<label class="card"><small>Lag '+(i+1)+'</small><input onfocus="this.select()" maxlength="24" id="n'+i+'" value="'+e(n)+'"></label>').join('')+'</div><button class="gold" onclick="start()">Nu kör vi!</button><button onclick="rememberNames();pick()">Ändra kategorier</button>')}
+let game=Q,chosen=null,lastPick=[]
+try{let stored=JSON.parse(localStorage.getItem('nyarsquiz.last')||'[]');if(Array.isArray(stored))lastPick=stored}catch{}
+function pick(){
+if(!chosen)chosen=Q.map((_,i)=>i)
+show('<small>Nyårsquizet</small><h2>Välj kategorier</h2><p>Kryssa i de omgångar ni vill spela. En ruta motsvarar en omgång.</p><div><button onclick="selectSet(1)">Markera alla</button><button onclick="selectSet(0)">Avmarkera alla</button><button '+(lastPick.length?'':'disabled')+' onclick="selectSet(2)">Välj bara de som inte var med sist</button></div><div id="choices">'+Q.map((z,i)=>'<label><input type="checkbox" '+(chosen.includes(i)?'checked':'')+' onchange="updatePick()"><small>'+String(i+1).padStart(2,'0')+'</small><span>'+e(z.n)+(z.n==='Jag är en stad'?' · '+(i===0?'1':'2'):'')+(lastPick.includes(i)?'<br><small>Med sist</small>':'')+'</span></label>').join('')+'</div><div class="pickbar"><b id="count" aria-live="polite"></b><button id="proceed" class="gold" onclick="setup()">Till lagnamnen →</button></div>','pick')
+updatePick()
+}
+function selectSet(v){document.querySelectorAll('#choices input').forEach((el,i)=>el.checked=v===1||v===2&&!lastPick.includes(i));updatePick()}
+function updatePick(){chosen=Array.from(document.querySelectorAll('#choices input')).flatMap((el,i)=>el.checked?[i]:[]);document.getElementById('count').textContent=chosen.length?chosen.length+' av '+Q.length+' valda':'Välj minst en omgång';document.getElementById('proceed').disabled=!chosen.length}
+function rememberNames(){N=[n0.value.trim()||'Lag 1',n1.value.trim()||'Lag 2']}
+function start(){rememberNames();if(!chosen?.length)return pick();game=chosen.map(i=>Q[i]);lastPick=chosen.slice();try{localStorage.setItem('nyarsquiz.last',JSON.stringify(lastPick))}catch{}S=[0,0];live=true;r=0;intro()}
+function title(){return '<small>Omgång '+(r+1)+' av '+game.length+'</small><h2>'+e(q.n)+'</h2><div lang="ar" dir="rtl" style="font-size:clamp(26px,3.8vw,42px)">'+e(q.ar)+'</div>'}
+function intro(){q=game[r];G=[null,null];W=-1;V=new Set;D=['',''];H=[];T=15;k=0;show(title()+cards(false)+'<button class="gold" onclick="play()">Visa första ledtråden →</button>')}
+function cards(active){return '<div class="teams">'+N.map((n,i)=>{let g=G[i];return '<div class="card '+(W===i?'good':g?'bad':'')+'">'+e(n)+'<h3>'+S[i]+' p</h3>'+(g?(W===i?'✓ Rätt svar +'+g.p+' p':'✕ Fel svar')+'<p>'+e(g.s)+'</p>'+(W<0?'<button onclick="award('+i+')">Godkänn ändå</button>':''):active?'<form onsubmit="guess(event,'+i+')"><input required maxlength="90" autocomplete="off" placeholder="Skriv svar här…" value="'+e(D[i])+'" onfocus="stopTime()" oninput="check(this,'+i+')"><button>Svara →</button><div role="alert"></div></form>':'')+'</div>'}).join('')+'</div>'}
+function check(x,i){if(x.value&&!valid(x.value)){x.value=D[i]='';x.form.lastElementChild.textContent='Använd bara latinska bokstäver och mellanslag.';return}D[i]=x.value;x.form.lastElementChild.textContent=''}
+function clue(i){return '<article>'+e(q.c[i][0])+'<hr><div dir="rtl" lang="ar">'+e(q.c[i][1])+'</div></article>'}
+function play(){V.add(k);show(title()+'<nav>'+q.c.map((_,i)=>'<button class="'+(k===i?'active':V.has(i)?'seen':'')+'" onclick="go('+i+')">'+(10-i)+'</button>').join('')+'</nav><small>'+(10-k)+' poäng</small>'+clue(k)+'<div><b id="clock">'+T+' s</b> <button id="tb" onclick="timer()">▶ Starta tid</button></div>'+cards(true)+'<div><button onclick="go(k-1)" '+(!k?'disabled':'')+'>← Föregående</button><button onclick="if(confirm(\'Visa facit utan poäng?\'))result()">Visa facit</button>'+(k<9?'<button class="gold" onclick="go(k+1)">Nästa ledtråd →</button>':'')+undoBtn()+'</div>','play')}
+function go(i){if(mode==='play'&&i>=0&&i<10&&i!==k){k=i;T=15;play()}}
+onkeydown=a=>{if(!rules.open&&mode==='play'&&a.target.tagName!=='INPUT'&&['ArrowLeft','ArrowRight'].includes(a.key)){a.preventDefault();go(k+(a.key==='ArrowRight'?1:-1))}}
+function timer(){if(t)return stopTime();T=T||15;clock.textContent=T+' s';tb.textContent='Pausa';t=setInterval(()=>{clock.textContent=--T+' s';if(!T)stopTime()},1000)}
+function guess(ev,i){ev.preventDefault();let s=ev.target.elements[0].value;if(!valid(s)||G[i]||mode!=='play')return;H.push([G.slice(),k,T,D.slice()]);G[i]={s,p:10-k};if(q.a.some(x=>norm(x)===norm(s)))award(i);else if(G.every(Boolean))result();else play()}
+function award(i){if(W>=0)return;W=i;S[i]+=G[i].p;result();burst()}
+function undoBtn(){return H.length?'<button onclick="undo()">↶ Ångra svar</button>':''}
+function undo(){if(W>=0)S[W]-=G[W].p;W=-1;[G,k,T,D]=H.pop();play()}
+function result(){show('<h2>'+(W<0?'Ingen får poäng':'Rätt svar!')+'</h2><small>Facit</small><h3>'+e(q.a[0])+'</h3>'+cards(false)+'<div>'+undoBtn()+'<button class="gold" onclick="next()">'+(r+1<game.length?'Nästa omgång':'Visa vinnarna')+' →</button></div>')}
+function next(){if(++r<game.length)return intro();live=false;W=-1;G=[null,null];show('<h2>'+(S[0]===S[1]?'Oavgjort!':e(N[+(S[1]>S[0])])+' vinner!')+'</h2>'+cards(false)+'<h3>Gott nytt år!</h3><button onclick="pick()">Välj nytt spel</button>');burst()}
+function edit(i){let z=Q[i]||{n:'',a:[],c:[]};show('<h2>Redigera frågor</h2>Ändringarna gäller tills sidan laddas om.<select onchange="edit(+this.value)">'+[...Q,{n:'Ny omgång'}].map((x,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+e(x.n)+'</option>').join('')+'</select>Kategori<input id="cat" value="'+e(z.n)+'">Kategori på arabiska<input id="catAr" dir="rtl" value="'+e(z.ar||'')+'">Facit och alternativa svar med latinska bokstäver, separerade med komma<input id="ans" value="'+e(z.a.join(','))+'">'+[0,1].map(j=>(j?'Arabiska':'Svenska')+' ledtrådar, en per rad från 10 till 1<textarea id="c'+j+'" dir="'+(j?'rtl':'ltr')+'">'+e(z.c.map(x=>x[j]).join('\n'))+'</textarea>').join('')+'<button onclick="save('+i+')">Spara omgång</button>')}
+function save(i){let a=ans.value.split(',').map(s=>s.trim()),[x,y]=[c0,c1].map(b=>b.value.trim().split('\n'));if(!catAr.value.trim()||!cat.value.trim()||!a.every(valid)||[x,y].some(l=>l.length!==10||l.some(s=>!s.trim())))return alert('Ange kategori, svar med latinska bokstäver och tio ledtrådar per språk.');if(i===Q.length&&chosen)chosen.push(i);Q[i]={ar:catAr.value.trim(),n:cat.value,a,c:x.map((s,j)=>[s,y[j]])};home()}
+function star(){let b=document.createElement('i');b.textContent='✦';b.style.cssText='left:'+Math.random()*97+'%;top:'+Math.random()*97+'%;font-size:'+Math.random()*11+'px;animation-delay:-'+Math.random()*5+'s';document.body.append(b);return b}
+function burst(){for(let j=0;j<90;j++){let b=star();b.style.zIndex=2;b.style.left='50%';b.style.top='45%';b.animate([{opacity:1},{transform:'translate('+(Math.random()*100-50)+'vw,'+(Math.random()*100-50)+'vh)',opacity:0}],1300).onfinish=()=>b.remove()}}
+for(let i=0;i<100;i++)star();home()
+</script></html>
